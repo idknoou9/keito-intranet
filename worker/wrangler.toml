@@ -1,0 +1,6 @@
+name = "ito-file-gateway"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+
+[vars]
+SIGNED_URL_TTL_SECONDS = "300"
