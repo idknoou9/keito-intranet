@@ -71,6 +71,7 @@ npm run dev
 - No se exponen credenciales R2.
 - Toda operación de archivo se delega a Worker (`/upload-url`, `/download-url`).
 - Worker valida JWT Supabase y membresía de proyecto antes de firmar URL.
+- `upload-url` exige rol mínimo `inspector` (ITO) o superior (`manager/admin`).
 - TTL de URL firmado configurado en 5 minutos (`SIGNED_URL_TTL_SECONDS=300`).
 - Escrituras incluyen auditoría (`created_by`, `updated_by`, `updated_at`) al registrar metadata/log.
 
@@ -93,4 +94,33 @@ Además, configurar binding de bucket R2 en `wrangler.toml`.
 - Se priorizan React Server Components para páginas de datos.
 - Componentes cliente solo en autenticación, realtime y acciones de archivo.
 - Realtime activo en Dashboard para RDI/Inbox/Bitácora.
+
+## Pruebas rápidas (R2 + Supabase)
+
+- Navega a `Proyectos > R2 Lab` (`/projects/lab`) para:
+  - subir archivos manuales a R2 con URL firmada,
+  - listar archivos recientes de `storage_metadata`,
+  - descargar archivos por URL firmada,
+  - ver métricas rápidas de datos en Supabase.
+
+### SQL útil para rendimiento y datos de prueba
+
+- `db/performance_indexes.sql`: índices recomendados para acelerar filtros por proyecto/usuario.
+- `db/test_seed.sql`: datos de prueba mínimos para poblar módulos y validar la UI.
+- `db/demo_owner_setup.sql`: crea/asigna un usuario demo como Dueño (`admin`) en un proyecto.
+
+### Smoke test CLI
+
+Ejecuta:
+
+```bash
+npm run smoke:test
+```
+
+Variables opcionales para prueba completa de Auth + Worker + R2:
+
+- `SUPABASE_TEST_EMAIL`
+- `SUPABASE_TEST_PASSWORD`
+- `SMOKE_PROJECT_ID`
+- `SMOKE_PROJECT_CODE`
 - Middleware protege rutas privadas y redirige sesiones.

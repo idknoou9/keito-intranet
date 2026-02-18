@@ -19,3 +19,16 @@ export function canApprove(role: UserRole) {
 export function isAdmin(role: UserRole) {
   return role === 'admin';
 }
+
+const roleLabel: Record<UserRole, string> = {
+  admin: 'Dueño (admin)',
+  manager: 'Gestor',
+  inspector: 'ITO inspector',
+  contractor: 'Contratista',
+  viewer: 'Solo lectura',
+};
+
+export function getRoleLabel(role?: UserRole | null) {
+  if (!role) return 'Sin rol';
+  return roleLabel[role];
+}

@@ -4,3 +4,8 @@ compatibility_date = "2025-02-01"
 
 [vars]
 SIGNED_URL_TTL_SECONDS = "300"
+CORS_ALLOW_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
+
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "ito-intranet-files"

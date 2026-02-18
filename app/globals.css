@@ -4,16 +4,144 @@
 
 :root {
   color-scheme: light;
+  --brand-primary: #1f3f97;
+  --brand-primary-strong: #16337f;
+  --brand-accent: #f97316;
+  --brand-accent-strong: #ea580c;
+  --brand-surface: #f7f9ff;
+  --brand-stroke: #d9e2f5;
+  --brand-text: #112147;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900;
+  @apply min-h-screen text-slate-900 antialiased;
+  background:
+    radial-gradient(circle at 5% 0%, rgba(31, 63, 151, 0.09) 0%, transparent 30%),
+    radial-gradient(circle at 95% 0%, rgba(249, 115, 22, 0.12) 0%, transparent 34%),
+    var(--brand-surface);
+}
+
+::selection {
+  background: rgba(31, 63, 151, 0.18);
 }
 
 .card {
-  @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
+  @apply rounded-2xl border bg-white p-5 shadow-sm;
+  border-color: var(--brand-stroke);
+  box-shadow: 0 18px 40px -28px rgba(17, 33, 71, 0.45);
 }
 
 .badge {
-  @apply inline-flex items-center rounded-md px-2.5 py-1 text-xs font-semibold;
+  @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-primary {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--brand-accent), var(--brand-accent-strong));
+  box-shadow: 0 10px 24px -14px rgba(249, 115, 22, 0.8);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.98);
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible {
+  @apply ring-orange-500;
+}
+
+.btn-secondary {
+  color: var(--brand-primary);
+  border-color: rgba(31, 63, 151, 0.35);
+  background-color: #fff;
+}
+
+.btn-secondary:hover {
+  background: rgba(31, 63, 151, 0.05);
+}
+
+.btn-secondary:focus-visible {
+  @apply ring-blue-600;
+}
+
+.btn-ghost {
+  color: var(--brand-primary);
+  border-color: transparent;
+  background: rgba(31, 63, 151, 0.06);
+}
+
+.btn-ghost:hover {
+  background: rgba(31, 63, 151, 0.12);
+}
+
+.input {
+  @apply w-full rounded-xl border bg-white px-3 py-2.5 text-sm shadow-sm transition placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2;
+  border-color: var(--brand-stroke);
+}
+
+.input:focus-visible {
+  border-color: rgba(31, 63, 151, 0.35);
+  box-shadow: 0 0 0 2px rgba(31, 63, 151, 0.16);
+}
+
+.table-wrap {
+  @apply overflow-hidden rounded-2xl border bg-white;
+  border-color: var(--brand-stroke);
+}
+
+.table-header {
+  @apply hidden gap-3 border-b px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 md:grid;
+  border-color: var(--brand-stroke);
+}
+
+.table-row {
+  @apply grid gap-3 border-b px-4 py-4 text-sm md:items-center;
+  border-color: rgba(217, 226, 245, 0.7);
+}
+
+.table-row:last-child {
+  @apply border-b-0;
+}
+
+.meta-label {
+  color: var(--brand-primary);
+  @apply text-xs font-semibold uppercase tracking-[0.12em];
+}
+
+.empty-state {
+  @apply rounded-2xl border border-dashed p-6 text-sm text-slate-500;
+  border-color: var(--brand-stroke);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .table-row {
+    animation: fade-up 0.4s ease both;
+  }
+
+  .btn {
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      opacity 0.2s ease;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

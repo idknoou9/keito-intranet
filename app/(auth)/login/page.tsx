@@ -30,18 +30,21 @@ export default function LoginPage() {
   }
 
   return (
-    <form className="card w-full max-w-md space-y-4" onSubmit={onSubmit}>
-      <h1 className="text-xl font-semibold">Ingreso ITO</h1>
-      <label className="block text-sm">
+    <form className="card w-full max-w-md space-y-4 self-center" onSubmit={onSubmit}>
+      <div>
+        <p className="meta-label">Acceso</p>
+        <h2 className="mt-1 text-2xl font-semibold text-[var(--brand-text)]">Ingreso a intranet</h2>
+      </div>
+      <label className="block text-sm font-medium text-slate-700">
         Correo
-        <input className="mt-1 w-full rounded-md border p-2" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input className="input mt-1.5" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
       </label>
-      <label className="block text-sm">
+      <label className="block text-sm font-medium text-slate-700">
         Contraseña
-        <input className="mt-1 w-full rounded-md border p-2" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <input className="input mt-1.5" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
       </label>
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
-      <button disabled={loading} className="w-full rounded-md bg-slate-900 px-4 py-2 text-sm text-white disabled:opacity-50">
+      {error ? <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p> : null}
+      <button disabled={loading} className="btn btn-primary w-full py-2.5 disabled:opacity-70">
         {loading ? 'Ingresando...' : 'Ingresar'}
       </button>
     </form>
