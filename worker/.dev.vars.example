@@ -1,0 +1,16 @@
+# Se usa con: cd worker && npx wrangler dev
+# Copia esto a .dev.vars (NO se commitea) y rellena valores.
+
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+# Opcional: si lo dejas vacío, se deriva como: ${SUPABASE_URL}/auth/v1/.well-known/jwks.json
+SUPABASE_JWKS_URL=
+SIGNED_URL_TTL_SECONDS=300
+
+# Se usa para firmar URLs temporales /signed-upload y /signed-download
+# (puede ser cualquier string largo y aleatorio)
+URL_SIGNING_SECRET=
+
+# Permite que el frontend (Next.js) llame al Worker desde el navegador
+CORS_ALLOW_ORIGINS=http://localhost:3000,http://127.0.0.1:3000

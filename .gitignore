@@ -1,0 +1,15 @@
+node_modules
+
+.env.local
+worker/.dev.vars
+
+# Next.js build artifacts
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Cloudflare Wrangler local state
+worker/.wrangler/
+
+# macOS / editor noise
+.DS_Store
